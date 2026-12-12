@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1d3a">
+
+<title>Lesson 1: What Is AI? | MITNOVA Academy</title>
+
+<meta name="description" content="Learn what Artificial Intelligence is, how it works, and where we see it in everyday life.">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.lesson-hero {
+  background: linear-gradient(135deg, #0a1d3a, #142e55);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 4px solid #c9a24b;
+}
+
+.lesson-hero h1 {
+  color: white;
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 20px 0;
+}
+
+.lesson-hero p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.lesson-label {
+  color: #c9a24b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.lesson-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.lesson-section {
+  margin-bottom: 45px;
+}
+
+.lesson-section h2 {
+  color: #0a1d3a;
+  margin-bottom: 18px;
+}
+
+.lesson-section p {
+  line-height: 1.9;
+  color: #445066;
+  margin-bottom: 15px;
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  line-height: 1.9;
+  color: #445066;
+  padding-left: 1.3rem;
+}
+
+.learning-box {
+  background: #f5ecd9;
+  border-left: 5px solid #c9a24b;
+  padding: 22px;
+  border-radius: 10px;
+  margin: 25px 0;
+  line-height: 1.8;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.example-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.example-card h3 {
+  color: #0a1d3a;
+  margin-bottom: 10px;
+}
+
+.example-card p {
+  font-size: 15px;
+}
+
+.activity-box {
+  background: #f8f9fb;
+  border: 1px solid #e2e6ec;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.quiz-question {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.quiz-question h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.quiz-question label {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  background: #f8f9fb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quiz-question label:hover {
+  background: #f5ecd9;
+}
+
+.quiz-question input {
+  margin-right: 10px;
+}
+
+.quiz-button {
+  background: #c9a24b;
+  color: #0a1d3a;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quiz-result {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 12px;
+  display: none;
+  line-height: 1.8;
+}
+
+.lesson-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 40px 0;
+}
+
+.lesson-navigation a {
+  text-decoration: none;
+}
+
+.btn-back {
+  border-color: #0a1d3a;
+  color: #0a1d3a;
+}
+
+.btn-back:hover {
+  background: #0a1d3a;
+  color: #e4c778;
+}
+
+@media(max-width:600px) {
+  .example-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-navigation {
+    flex-direction: column;
+  }
+
+  .lesson-navigation a {
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header" id="top">
+  <div class="container nav-bar">
+    <a href="index.html" class="brand" aria-label="MITNOVA Academy home">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MITNOVA <small>Academy</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai-course.html">AI Course</a>
+      <a href="index.html#join" class="btn btn-gold btn-small">Join</a>
+    </nav>
+  </div>
+</header>
+
+<!-- LESSON HERO -->
+
+<section class="lesson-hero">
+
+<div class="container">
+
+<span class="lesson-label">
+Module 1 · Lesson 1
+</span>
+
+<h1>What Is Artificial Intelligence?</h1>
+
+<p>
+Welcome to your first AI lesson! Today, you will discover
+what Artificial Intelligence means, where it is used,
+and how it is becoming part of our everyday lives.
+</p>
+
+</div>
+
+</section>
+
+<main class="lesson-container">
+
+<!-- LEARNING OBJECTIVES -->
+
+<section class="lesson-section">
+
+<h2>🎯 Learning Objectives</h2>
+
+<p>By the end of this lesson, you should be able to:</p>
+
+<ul>
+<li>Explain Artificial Intelligence in simple words.</li>
+<li>Identify examples of AI in everyday life.</li>
+<li>Understand the difference between AI and traditional technology.</li>
+<li>Recognise how AI can assist people.</li>
+</ul>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="lesson-section">
+
+<h2>1. What Is Artificial Intelligence?</h2>
+
+<p>
+Artificial Intelligence, commonly called <strong>AI</strong>,
+is technology that allows computer systems to perform tasks
+that normally require human-like abilities such as learning,
+recognising patterns, understanding language, making predictions,
+or solving problems.
+</p>
+
+<p>
+AI systems can analyse information, identify patterns,
+generate content, answer questions, recognise images,
+and assist people with different tasks.
+</p>
+
+<div class="learning-box">
+
+<strong>Simple Definition:</strong>
+
+<br><br>
+
+Artificial Intelligence is technology that enables computers
+to perform tasks that usually require human intelligence.
+
+</div>
+
+<p>
+AI does not mean that a computer is a human being.
+It does not automatically have human feelings, experiences,
+or understanding. It works using technology, data,
+mathematical methods and programmed systems.
+</p>
+
+</section>
+
+<!-- EXAMPLES -->
+
+<section class="lesson-section">
+
+<h2>2. AI in Everyday Life</h2>
+
+<p>
+You may already be using AI without even realising it.
+Here are some examples:
+</p>
+
+<div class="example-grid">
+
+<div class="example-card">
+
+<h3>📱 Smartphone</h3>
+
+<p>
+Your phone can recognise faces, improve photographs,
+predict words while typing, and use voice assistants.
+</p>
+
+</div>
+
+<div class="example-card">
+
+<h3>🎬 Entertainment</h3>
+
+<p>
+Streaming platforms recommend movies, music and videos
+based on your interests and viewing habits.
+</p>
+
+</div>
+
+<div class="example-card">
+
+<h3>🛒 Online Shopping</h3>
+
+<p>
+Shopping platforms suggest products that you may like
+based on your searches and previous activity.
+</p>
+
+</div>
+
+<div class="example-card">
+
+<h3>💬 AI Assistants</h3>
+
+<p>
+AI assistants can help write emails, explain concepts,
+generate ideas, summarise information and assist with learning.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW AI HELPS -->
+
+<section class="lesson-section">
+
+<h2>3. How AI Helps People</h2>
+
+<p>
+AI is designed to assist people and make certain tasks
+faster, easier or more efficient.
+</p>
+
+<ul>
+
+<li><strong>Education:</strong> Explaining difficult topics and supporting learning.</li>
+
+<li><strong>Business:</strong> Helping with planning, marketing, writing and customer service.</li>
+
+<li><strong>Healthcare:</strong> Assisting professionals with analysing medical information.</li>
+
+<li><strong>Security:</strong> Identifying suspicious activity and unusual patterns.</li>
+
+<li><strong>Communication:</strong> Translation, transcription and writing assistance.</li>
+
+</ul>
+
+<div class="learning-box">
+
+<strong>Remember:</strong>
+
+AI can be useful, but it can also make mistakes.
+Always check important information instead of blindly
+trusting an AI-generated answer.
+
+</div>
+
+</section>
+
+<!-- AI VS TRADITIONAL -->
+
+<section class="lesson-section">
+
+<h2>4. AI vs Traditional Technology</h2>
+
+<p>
+Traditional computer programs usually follow instructions
+and rules written by developers.
+AI systems can use data to identify patterns and produce
+predictions, recommendations or generated outputs.
+</p>
+
+<div class="example-card">
+
+<h3>Traditional Technology Example</h3>
+
+<p>
+A calculator follows mathematical instructions to calculate
+the answer to a problem.
+</p>
+
+<h3>AI Example</h3>
+
+<p>
+An AI system can analyse many examples of photographs
+and learn patterns that help it identify objects
+in new images.
+</p>
+
+</div>
+
+</section>
+
+<!-- ACTIVITY -->
+
+<section class="lesson-section">
+
+<h2>✍️ Practical Activity</h2>
+
+<div class="activity-box">
+
+<p><strong>Activity: Find AI Around You</strong></p>
+
+<p>
+Look around your home, phone or workplace.
+Identify three tools or services that may use AI.
+</p>
+
+<p>For each example, answer:</p>
+
+<ol>
+<li>What is the tool or service?</li>
+<li>How might it use AI?</li>
+<li>How does it help people?</li>
+</ol>
+
+<p>
+<strong>Example:</strong> A phone keyboard suggests the next word
+while I type. It uses patterns in language to predict
+possible words and helps me type faster.
+</p>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="lesson-section" id="quiz">
+
+<h2>🧠 Lesson 1 Quiz</h2>
+
+<p>
+Test what you have learned. Choose one answer
+for each question.
+</p>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+
+<h3>1. What is Artificial Intelligence?</h3>
+
+<label>
+<input type="radio" name="q1" value="a">
+A type of computer screen
+</label>
+
+<label>
+<input type="radio" name="q1" value="b">
+Technology that allows computers to perform tasks
+that normally require human-like abilities
+</label>
+
+<label>
+<input type="radio" name="q1" value="c">
+A social media application
+</label>
+
+</div>
+
+<div class="quiz-question">
+
+<h3>2. Which is an example of AI?</h3>
+
+<label>
+<input type="radio" name="q2" value="a">
+A simple light switch
+</label>
+
+<label>
+<input type="radio" name="q2" value="b">
+A plain notebook
+</label>
+
+<label>
+<input type="radio" name="q2" value="c">
+A system recommending movies based on your interests
+</label>
+
+</div>
+
+<div class="quiz-question">
+
+<h3>3. AI can help people with:</h3>
+
+<label>
+<input type="radio" name="q3" value="a">
+Writing, learning, analysing information and solving problems
+</label>
+
+<label>
+<input type="radio" name="q3" value="b">
+Absolutely everything without mistakes
+</label>
+
+<label>
+<input type="radio" name="q3" value="c">
+Only playing games
+</label>
+
+</div>
+
+<div class="quiz-question">
+
+<h3>4. Does AI always give correct information?</h3>
+
+<label>
+<input type="radio" name="q4" value="a">
+Yes, always
+</label>
+
+<label>
+<input type="radio" name="q4" value="b">
+No, AI can make mistakes and information should be checked
+</label>
+
+<label>
+<input type="radio" name="q4" value="c">
+AI never gives answers
+</label>
+
+</div>
+
+<div class="quiz-question">
+
+<h3>5. What is one difference between AI and traditional programs?</h3>
+
+<label>
+<input type="radio" name="q5" value="a">
+Traditional programs never use computers
+</label>
+
+<label>
+<input type="radio" name="q5" value="b">
+AI is always operated by humans
+</label>
+
+<label>
+<input type="radio" name="q5" value="c">
+AI can learn patterns from data to make predictions or generate outputs
+</label>
+
+</div>
+
+<button type="button" class="quiz-button" onclick="checkQuiz()">
+Submit Quiz
+</button>
+
+</form>
+
+<div id="quizResult" class="quiz-result"></div>
+
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="lesson-navigation">
+
+<a href="ai-course.html" class="btn btn-back">
+← Back to Course
+</a>
+
+<a href="ai-course.html#curriculum" class="btn btn-gold">
+View All Modules →
+</a>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+<div class="container footer-inner">
+
+<div>
+
+<p class="footer-brand">MITNOVA Academy</p>
+
+<p>Learn. Build. Innovate.</p>
+
+</div>
+
+<nav class="footer-nav" aria-label="Footer">
+
+<a href="index.html">Home</a>
+
+<a href="courses.html">Courses</a>
+
+<a href="ai-course.html">AI Course</a>
+
+</nav>
+
+</div>
+
+<p class="copyright">
+&copy; <span id="year">2026</span> MITNOVA AI. All rights reserved.
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+function checkQuiz() {
+
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const question in answers) {
+
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+
+  }
+
+  const result = document.getElementById("quizResult");
+
+  result.style.display = "block";
+
+  if (unanswered > 0) {
+
+    result.innerHTML =
+      "Please answer all 5 questions before submitting your quiz. " +
+      "You still have " + unanswered + " unanswered question(s).";
+
+    result.style.background = "#fff3cd";
+    result.style.color = "#664d03";
+
+    return;
+
+  }
+
+  let message = "";
+
+  if (score === 5) {
+    message = "Excellent! You have mastered this lesson! 🏆";
+  } else if (score >= 3) {
+    message = "Good job! Review the lesson and keep practising! 🌟";
+  } else {
+    message = "Keep learning! Review the lesson and try again. 📚";
+  }
+
+  result.innerHTML =
+    "<h3>Your Score: " + score + " / 5</h3>" +
+    "<p>" + message + "</p>";
+
+  result.style.background = "#f5ecd9";
+  result.style.color = "#0a1d3a";
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
