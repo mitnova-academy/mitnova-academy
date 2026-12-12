@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1d3a">
+<title>Module 2: Understanding AI Tools | MITNOVA Academy</title>
+<meta name="description" content="Learn the main types of AI tools, what they do, how to choose the right one and how to use them safely.">
+<link rel="stylesheet" href="style.css">
+<style>
+#progress{position:fixed;top:0;left:0;height:5px;width:0;background:#c9a24b;z-index:200;transition:width .1s}
+.lesson-hero{background:linear-gradient(135deg,#0a1d3a,#142e55);color:#fff;padding:60px 20px;text-align:center;border-bottom:4px solid #c9a24b}
+.lesson-hero h1{color:#fff;font-size:clamp(30px,5vw,48px);margin:20px 0}
+.lesson-hero p{max-width:700px;margin:auto;line-height:1.8;color:#d3dbea}
+.lesson-label{color:#c9a24b;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+.lesson-container{max-width:850px;margin:auto;padding:30px 20px}
+.lesson-section{margin-bottom:45px}
+.lesson-section h2{margin-bottom:18px}
+.lesson-section p,.lesson-section li{line-height:1.9;color:#445066}
+.lesson-section ul,.lesson-section ol{padding-left:1.3rem}
+.learning-box{background:#f5ecd9;border-left:5px solid #c9a24b;padding:22px;border-radius:10px;margin:25px 0;line-height:1.8}
+.learning-box p{margin:0 0 .6rem;color:#0a1d3a}.learning-box p:last-child{margin:0}
+.warn{background:#fdecec;border-left-color:#b3261e}
+.example-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.example-card{background:#fff;border:1px solid #e5e7eb;border-top:4px solid #c9a24b;padding:20px;border-radius:12px}
+.example-card h3{font-size:1.05rem;margin-bottom:8px}
+.example-card p{font-size:15px;margin:0 0 .5rem}
+.tag{display:inline-block;background:#0a1d3a;color:#e4c778;border-radius:20px;padding:2px 12px;font-size:13px}
+.activity-box{background:#f8f9fb;border:1px solid #e2e6ec;padding:22px;border-radius:12px;margin-bottom:22px}
+.activity-box h3{margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2e6ec}
+.row:last-of-type{border-bottom:0}
+.row span.t{flex:1 1 220px;line-height:1.6}
+select{padding:10px;border-radius:8px;border:1px solid #c9ced8;font-size:16px;max-width:100%;background:#fff}
+.sb{border:2px solid #0a1d3a;background:#fff;color:#0a1d3a;border-radius:30px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.sb:hover{background:#f5ecd9}
+.fb{flex:1 1 100%;font-size:15px;font-weight:600}
+.ok{color:#1b6b3a}.no{color:#b3261e}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e2e6ec}
+.check:last-of-type{border-bottom:0}
+.check input{width:22px;height:22px;margin-top:4px;flex:none;accent-color:#0a1d3a}
+.check p{margin:0}
+details{margin-top:12px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:#0a1d3a}
+.quiz-question{background:#fff;border:1px solid #e5e7eb;padding:20px;border-radius:12px;margin-bottom:20px}
+.quiz-question h3{margin-bottom:12px;font-size:18px}
+.quiz-question label{display:block;padding:12px;margin:8px 0;background:#f8f9fb;border-radius:8px;cursor:pointer;line-height:1.6}
+.quiz-question label:hover{background:#f5ecd9}
+.quiz-question input{margin-right:10px}
+.quiz-question label.right{background:#dff3e6}
+.quiz-question label.wrong{background:#fbe0de}
+.why{font-size:15px;color:#0a1d3a;background:#f5ecd9;padding:10px 14px;border-radius:8px;margin:10px 0 0}
+.quiz-button,.sbtn{background:#c9a24b;color:#0a1d3a;border:0;padding:14px 24px;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;margin-right:8px}
+.quiz-result{margin-top:25px;padding:20px;border-radius:12px;display:none;line-height:1.8}
+#done{display:none;margin:30px 0;padding:30px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#0a1d3a,#142e55);color:#fff;border:3px solid #c9a24b}
+#done h2{color:#e4c778}#done p{color:#d3dbea}
+.lesson-navigation{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:40px 0}
+.lesson-navigation a,.lesson-navigation span{text-decoration:none;text-align:center}
+.btn-back{border-color:#0a1d3a;color:#0a1d3a}.btn-back:hover{background:#0a1d3a;color:#e4c778}
+.soon{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.example-grid{grid-template-columns:1fr}.lesson-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="progress" role="progressbar" aria-label="Reading progress"></div>
+
+<header class="site-header" id="top">
+  <div class="container nav-bar">
+    <a href="index.html" class="brand" aria-label="MITNOVA Academy home">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MITNOVA <small>Academy</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai-course.html">AI Course</a>
+      <a href="index.html#join" class="btn btn-gold btn-small">Join</a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson-hero">
+  <div class="container">
+    <span class="lesson-label">Introduction to Artificial Intelligence · Module 2</span>
+    <h1>Understanding AI Tools</h1>
+    <p>Discover the different types of AI tools, what they do and when to use them, and learn how to use them safely. No experience needed.</p>
+  </div>
+</section>
+
+<main class="lesson-container">
+
+<section class="lesson-section">
+  <h2>🎯 Learning Objectives</h2>
+  <p>By the end of this module, you should be able to:</p>
+  <ol>
+    <li>Explain what an AI tool is.</li>
+    <li>Identify different categories of AI tools.</li>
+    <li>Understand the difference between AI assistants and AI creation tools.</li>
+    <li>Choose suitable AI tools for different tasks.</li>
+    <li>Understand the limitations of AI tools.</li>
+    <li>Use AI tools safely, protecting your own privacy and other people's rights.</li>
+  </ol>
+  <div class="learning-box"><p><strong>Tools last reviewed: December 2026.</strong> AI tools change quickly. Always check a tool's website for its current features, prices and availability.</p></div>
+</section>
+
+<section class="lesson-section">
+  <h2>1. What Are AI Tools?</h2>
+  <p>AI tools are software applications that use artificial intelligence to help people complete tasks. Some can write text, generate pictures, create videos, analyse information, translate languages or assist with business activities.</p>
+  <div class="example-grid">
+    <div class="example-card"><h3>🎓 Student</h3><p>Uses AI to understand difficult subjects.</p></div>
+    <div class="example-card"><h3>🏪 Business owner</h3><p>Uses AI to write advertisements.</p></div>
+    <div class="example-card"><h3>🎨 Content creator</h3><p>Uses AI to generate images.</p></div>
+    <div class="example-card"><h3>💻 Developer</h3><p>Uses AI to assist with programming.</p></div>
+  </div>
+  <p style="margin-top:18px">AI tools do not all perform the same functions. Choosing the correct tool depends on what you want to achieve. You may already use AI without opening a separate app, because it is built into phone keyboards, search engines, photo apps and office software.</p>
+  <div class="learning-box"><p><strong>Key word: Prompt.</strong> A prompt is the instruction you type or say to an AI tool. A clear prompt usually gives a better answer.</p></div>
+</section>
+
+<section class="lesson-section">
+  <h2>2. Categories of AI Tools</h2>
+  <div class="example-grid">
+    <div class="example-card"><h3>💬 AI assistants</h3><p>Answer questions and help with different tasks. Many can also work with photos, documents and voice.</p><span class="tag">ChatGPT · Claude · Gemini</span></div>
+    <div class="example-card"><h3>🖼️ Image generators</h3><p>Create images from written instructions.</p><span class="tag">Midjourney · ChatGPT Images · Adobe Firefly</span></div>
+    <div class="example-card"><h3>🎬 Video generators</h3><p>Generate or edit videos using AI.</p><span class="tag">Runway · Veo · Kling · Pika</span></div>
+    <div class="example-card"><h3>🎙️ Voice tools</h3><p>Generate or modify speech and voice recordings.</p><span class="tag">ElevenLabs</span></div>
+    <div class="example-card"><h3>📊 Presentation tools</h3><p>Help create presentations and visual learning materials.</p><span class="tag">Gamma · Canva</span></div>
+    <div class="example-card"><h3>👨‍💻 Coding assistants</h3><p>Help write, understand and improve computer code.</p><span class="tag">GitHub Copilot</span></div>
+    <div class="example-card"><h3>🔎 Research tools</h3><p>Help find, organise and understand information.</p><span class="tag">Perplexity</span></div>
+  </div>
+  <p style="margin-top:18px"><em>These are examples, not endorsements. Features, pricing and availability may change, so check each tool's website before you use it.</em></p>
+  <div class="learning-box">
+    <p><strong>Assistants vs creation tools</strong></p>
+    <p><strong>AI assistants</strong> mainly work with words and ideas. You talk to them in everyday language and they answer, explain, summarise or plan.</p>
+    <p><strong>AI creation tools</strong> make something new that you can see or hear, such as an image, a video, a voice recording or a presentation.</p>
+    <p>Some tools do both. The difference is the main job the tool is built for.</p>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <h2>3. Understanding AI Assistants</h2>
+  <p>AI assistants let you communicate with AI using everyday language. For example, you might ask: <em>"Help me create a business plan for a small cleaning company."</em> An assistant can organise the information into sections, suggest business strategies and create a draft.</p>
+  <p>However, you must check the information, correct mistakes and make the final decisions.</p>
+  <div class="learning-box"><p><strong>Important:</strong> AI is an assistant, not a replacement for human judgement.</p></div>
+  <div class="learning-box warn">
+    <p><strong>Why checking matters.</strong> AI sometimes states wrong things in a confident voice. This is often called a <strong>"hallucination"</strong>. It is not lying on purpose: the AI is predicting words that sound right, and it can get facts, names, dates and numbers wrong.</p>
+    <p><strong>How to check an answer:</strong></p>
+    <ol>
+      <li>Ask yourself whether it sounds too good or too certain.</li>
+      <li>Look up important facts on a trusted website.</li>
+      <li>Never use AI alone for medical, legal or money decisions. Ask a qualified person.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <h2>4. Understanding AI Image Generators</h2>
+  <p>AI image generators create pictures from written instructions called prompts. Example prompt:</p>
+  <div class="learning-box"><p>"Create a professional photograph of a modern luxury living room with elegant furniture, natural lighting and a clean minimalist design."</p></div>
+  <p>The AI interprets the instruction and generates an image. This can be useful for advertising, social media content, product concepts, educational illustrations and creative projects.</p>
+  <ul>
+    <li>AI images can contain errors. Look closely for strange hands, extra fingers, unreadable text or objects that do not make sense.</li>
+    <li>Do not present them as genuine photographs of real products or events when they are not.</li>
+    <li>Do not create images of real people without their permission.</li>
+    <li>Rules about who owns AI-made images differ between tools and countries. Read the tool's terms before using an image for business.</li>
+  </ul>
+</section>
+
+<section class="lesson-section">
+  <h2>5. AI Video and Voice Tools</h2>
+  <p>AI video tools can help you generate video from text, animate images, create short promotional clips, add effects or edit existing footage. A small business owner could use one to develop a promotional video. AI videos may contain visual inconsistencies, so review the final result carefully. Most tools make short clips, and many paid plans limit how much you can make.</p>
+  <p>AI voice tools can turn typed text into spoken audio, which is useful for voice-overs, learning materials and accessibility. Some can copy a real person's voice.</p>
+  <div class="learning-box warn"><p><strong>Never</strong> make a video that shows a real person saying or doing something they did not say or do, and <strong>never</strong> copy someone's voice without their clear permission. Fake videos and voices of real people can cause serious harm.</p></div>
+</section>
+
+<section class="lesson-section">
+  <h2>6. Choosing the Right AI Tool</h2>
+  <p>Before choosing an AI tool, ask yourself:</p>
+  <ol>
+    <li>What task do I want to complete?</li>
+    <li>Which category of AI tool can help me?</li>
+    <li>Does the tool meet my needs, budget and privacy requirements?</li>
+    <li>Is there a free version, and what are its limits?</li>
+    <li>Does it work well on my phone and on my data budget?</li>
+    <li>Have I tried the same prompt in two tools and compared the results?</li>
+  </ol>
+  <div class="example-grid">
+    <div class="example-card"><p><strong>Business proposal</strong></p><span class="tag">AI assistant</span></div>
+    <div class="example-card"><p><strong>Creating a picture</strong></p><span class="tag">Image generator</span></div>
+    <div class="example-card"><p><strong>Promotional video</strong></p><span class="tag">Video generator</span></div>
+    <div class="example-card"><p><strong>Voice-over</strong></p><span class="tag">Voice tool</span></div>
+    <div class="example-card"><p><strong>Presentation</strong></p><span class="tag">Presentation tool</span></div>
+    <div class="example-card"><p><strong>Understanding programming</strong></p><span class="tag">Coding assistant</span></div>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <h2>7. Advantages and Limitations</h2>
+  <div class="example-grid">
+    <div class="example-card"><h3>✅ Advantages</h3><ul><li>Saves time on certain tasks</li><li>Helps generate ideas</li><li>Supports learning</li><li>Assists with content creation</li><li>Helps organise information</li><li>Can improve productivity</li></ul></div>
+    <div class="example-card"><h3>⚠️ Limitations</h3><ul><li>Can generate incorrect information</li><li>May misunderstand instructions</li><li>Some tools need subscriptions, and free versions have limits</li><li>Results may lack originality</li><li>Privacy and copyright concerns</li><li>Can repeat unfair ideas (bias)</li><li>Human checking is still necessary</li></ul></div>
+  </div>
+  <p style="margin-top:18px">Tools can also change or close. For example, OpenAI discontinued its Sora video app in 2026. Do not build your whole business on one tool.</p>
+  <div class="learning-box warn">
+    <p><strong>Important privacy rule</strong></p>
+    <p>Never enter passwords, private customer information, financial account details or confidential business records into an AI tool unless you understand and trust what the company does with the information you type.</p>
+    <ul>
+      <li>Check the tool's privacy settings. Free and paid versions may treat your chats differently.</li>
+      <li>Customer details belong to your customers. Do not paste them into AI tools without permission.</li>
+      <li>Never share ID numbers, bank details, passwords or other people's private photos.</li>
+      <li>In South Africa, the POPIA law protects people's personal information.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lesson-section" id="activities">
+  <h2>✍️ Learning Activities</h2>
+
+  <div class="activity-box">
+    <h3>Activity 1: Identify the correct tool</h3>
+    <p>Match each task to the correct category.</p>
+    <div id="match">
+      <div class="row" data-a="a"><span class="t">1. Writing an email</span><select><option value="">Choose…</option><option value="a">AI assistant</option><option value="b">AI image generator</option><option value="c">AI video generator</option><option value="d">AI voice tool</option><option value="e">AI coding assistant</option></select></div>
+      <div class="row" data-a="b"><span class="t">2. Creating a picture</span><select><option value="">Choose…</option><option value="a">AI assistant</option><option value="b">AI image generator</option><option value="c">AI video generator</option><option value="d">AI voice tool</option><option value="e">AI coding assistant</option></select></div>
+      <div class="row" data-a="c"><span class="t">3. Generating a video</span><select><option value="">Choose…</option><option value="a">AI assistant</option><option value="b">AI image generator</option><option value="c">AI video generator</option><option value="d">AI voice tool</option><option value="e">AI coding assistant</option></select></div>
+      <div class="row" data-a="d"><span class="t">4. Creating a voice-over</span><select><option value="">Choose…</option><option value="a">AI assistant</option><option value="b">AI image generator</option><option value="c">AI video generator</option><option value="d">AI voice tool</option><option value="e">AI coding assistant</option></select></div>
+      <div class="row" data-a="e"><span class="t">5. Writing computer code</span><select><option value="">Choose…</option><option value="a">AI assistant</option><option value="b">AI image generator</option><option value="c">AI video generator</option><option value="d">AI voice tool</option><option value="e">AI coding assistant</option></select></div>
+    </div>
+    <button type="button" class="sbtn" id="matchBtn" style="margin-top:12px">Check answers</button>
+    <p id="matchOut" style="font-weight:700;margin:12px 0 0"></p>
+  </div>
+
+  <div class="activity-box">
+    <h3>Activity 2: Safe or unsafe?</h3>
+    <p>Is it safe to type each item into an AI tool? Tap your answer.</p>
+    <div id="sort">
+      <div class="row" data-a="safe"><span class="t">A cake recipe</span><button type="button" class="sb" data-v="safe">Safe</button><button type="button" class="sb" data-v="unsafe">Unsafe</button><span class="fb"></span></div>
+      <div class="row" data-a="unsafe"><span class="t">A customer's phone number</span><button type="button" class="sb" data-v="safe">Safe</button><button type="button" class="sb" data-v="unsafe">Unsafe</button><span class="fb"></span></div>
+      <div class="row" data-a="unsafe"><span class="t">Your bank PIN</span><button type="button" class="sb" data-v="safe">Safe</button><button type="button" class="sb" data-v="unsafe">Unsafe</button><span class="fb"></span></div>
+      <div class="row" data-a="safe"><span class="t">A general question about starting a business</span><button type="button" class="sb" data-v="safe">Safe</button><button type="button" class="sb" data-v="unsafe">Unsafe</button><span class="fb"></span></div>
+      <div class="row" data-a="unsafe"><span class="t">A photo of someone else's child</span><button type="button" class="sb" data-v="safe">Safe</button><button type="button" class="sb" data-v="unsafe">Unsafe</button><span class="fb"></span></div>
+    </div>
+  </div>
+
+  <div class="activity-box">
+    <h3>Activity 3: Think critically</h3>
+    <ol>
+      <li>Are all AI tools designed for the same purpose?</li>
+      <li>Why should we check information generated by AI?</li>
+      <li>What should we consider before uploading private information?</li>
+      <li>Can an AI tool replace every human skill?</li>
+    </ol>
+    <details><summary>Show model answers</summary>
+      <ol>
+        <li>No. Different tools are built for different jobs.</li>
+        <li>AI can be wrong, so facts must be verified.</li>
+        <li>Whether the information is private, whether you have permission to share it, and whether you trust the tool.</li>
+        <li>No. People are still needed for judgement, care, responsibility and creativity.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="activity-box">
+    <h3>Hands-on activities to try</h3>
+    <p>Use any free AI tool on your phone. Tick each one when you finish.</p>
+    <label class="check"><input type="checkbox" class="ck"><p><strong>Explore an AI assistant.</strong> Ask: "Explain five ways Artificial Intelligence can help someone who is starting a small business." Write down the five suggestions, then pick one and check it on a trusted website. Was it correct?</p></label>
+    <label class="check"><input type="checkbox" class="ck"><p><strong>Same prompt, two assistants.</strong> Give the same prompt to two assistants, for example "Write a short advert for a small bakery." Compare: which answer was clearer, more useful, or had mistakes?</p></label>
+    <label class="check"><input type="checkbox" class="ck"><p><strong>Fact-check challenge.</strong> Ask an assistant for three facts about a business topic you know well. Check each one. Which were correct, wrong or impossible to verify?</p></label>
+    <label class="check"><input type="checkbox" class="ck"><p><strong>Spot the error.</strong> Create one image for a small business with a free image tool. List every mistake you can find. Would you use it as it is?</p></label>
+    <label class="check"><input type="checkbox" class="ck"><p><strong>My AI toolbox.</strong> Write a one-page list of three AI tools you will use. For each, note the task, whether it is free, and one thing you must check.</p></label>
+    <p id="ckOut" style="font-weight:700;margin:12px 0 0">0 of 5 done</p>
+  </div>
+</section>
+
+<section class="lesson-section" id="quiz">
+  <h2>🧠 Final Quiz</h2>
+  <p>Answer all 10 questions. You need 7 or more to complete the module.</p>
+  <div id="quizBox"></div>
+  <button type="button" class="quiz-button" id="submitQuiz">Submit Quiz</button>
+  <button type="button" class="sb" id="retryQuiz" style="display:none">Try again</button>
+  <div id="quizResult" class="quiz-result" role="status"></div>
+</section>
+
+<section id="done">
+  <h2>🏆 Module 2 Complete!</h2>
+  <p>Well done! You now understand the main types of AI tools, how to choose between them and how to use them safely. Remember: AI is an assistant, not a replacement for your own judgement.</p>
+  <a href="ai-course.html#curriculum" class="btn btn-gold">Back to the course</a>
+</section>
+
+<div class="lesson-navigation">
+  <a href="lesson-1.html" class="btn btn-back">← Previous: Module 1</a>
+  <a href="ai-course.html#curriculum" class="btn btn-back">Course Outline</a>
+  <span class="btn btn-gold soon" aria-disabled="true">Next Module: Coming Soon</span>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><p class="footer-brand">MITNOVA Academy</p><p>Learn. Build. Innovate.</p></div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai-course.html">AI Course</a>
+    </nav>
+  </div>
+  <p class="copyright">&copy; <span id="year">2026</span> MITNOVA AI. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function prog(){
+    var h=document.documentElement,t=h.scrollHeight-h.clientHeight;
+    bar.style.width=(t>0?(h.scrollTop||document.body.scrollTop)/t*100:0)+'%';
+  }
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  // Activity 1: matching
+  document.getElementById('matchBtn').addEventListener('click',function(){
+    var rows=document.querySelectorAll('#match .row'),score=0,empty=0;
+    rows.forEach(function(r){
+      var v=r.querySelector('select').value;
+      r.style.background='';
+      if(!v){empty++;return;}
+      if(v===r.getAttribute('data-a')){score++;r.style.background='#dff3e6';}else{r.style.background='#fbe0de';}
+    });
+    var o=document.getElementById('matchOut');
+    o.textContent=empty?'Please choose an answer for every task.':'You matched '+score+' out of 5 correctly.'+(score===5?' Excellent! 🎉':' Fix the red ones and check again.');
+  });
+
+  // Activity 2: safe or unsafe
+  var why={
+    safe:'Correct. This contains no private information.',
+    unsafe:'Correct. This is private information and should not be typed into an AI tool.'
+  };
+  document.querySelectorAll('#sort .row').forEach(function(r){
+    r.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var right=b.getAttribute('data-v')===r.getAttribute('data-a'),fb=r.querySelector('.fb');
+        fb.className='fb '+(right?'ok':'no');
+        fb.textContent=right?why[r.getAttribute('data-a')]:'Not quite. Think about whether the information is private or belongs to someone else.';
+      });
+    });
+  });
+
+  // Hands-on checklist
+  var cks=document.querySelectorAll('.ck');
+  cks.forEach(function(c){c.addEventListener('change',function(){
+    var n=0;cks.forEach(function(x){if(x.checked)n++;});
+    document.getElementById('ckOut').textContent=n+' of '+cks.length+' done'+(n===cks.length?' 🎉':'');
+  });});
+
+  // Final quiz
+  var Q=[
+    {q:'What is an AI tool?',o:['A computer screen that shows pictures','Software that uses artificial intelligence to help people complete tasks','A social media account'],a:1,w:'AI tools are software applications that use AI to help people complete tasks.'},
+    {q:'What is the main job of an AI image generator?',o:['Create images from written instructions','Fix computer hardware','Answer phone calls'],a:0,w:'Image generators create pictures from written instructions called prompts.'},
+    {q:'What is a prompt?',o:['A type of computer virus','A password for an AI tool','The instruction you type or say to an AI tool'],a:2,w:'A clear prompt usually gives a better answer.'},
+    {q:'What does it mean when an AI "hallucinates"?',o:['It states something wrong in a confident way','It switches itself off','It needs a software update'],a:0,w:'AI can get facts, names, dates and numbers wrong while sounding sure.'},
+    {q:'A business owner needs a voice-over for a short advert. Which category of tool helps most?',o:['AI coding assistant','AI voice tool','AI research tool'],a:1,w:'AI voice tools turn typed text into spoken audio.'},
+    {q:'Before choosing an AI tool, which question should you ask?',o:['Does it meet my needs, budget and privacy requirements?','Is it the most famous tool?','Does it have the longest name?'],a:0,w:'Match the task, the category, your budget and your privacy needs.'},
+    {q:'Which of these is safest to type into an AI tool?',o:['Your bank PIN','A general question about starting a business','A customer\u2019s phone number'],a:1,w:'Never enter passwords, financial details or private customer information.'},
+    {q:'Before using an AI answer for something important, you should:',o:['Trust it because it sounds confident','Delete it','Check it on a trusted source'],a:2,w:'Human checking is always necessary.'},
+    {q:'What is the rule about copying someone\u2019s voice with an AI voice tool?',o:['Never do it without their clear permission','It is always allowed','It is allowed if the video is short'],a:0,w:'Copying a real person\u2019s voice without permission can cause serious harm.'},
+    {q:'Why should you not build your whole business on one AI tool?',o:['AI tools are always free','Tools can change or close, as Sora did in 2026','You can only use one tool at a time'],a:1,w:'Tools change quickly, so check current information and keep options open.'}
+  ];
+  var box=document.getElementById('quizBox');
+  Q.forEach(function(x,i){
+    var d=document.createElement('div');d.className='quiz-question';
+    var h='<h3>'+(i+1)+'. '+x.q+'</h3>';
+    x.o.forEach(function(t,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+t+'</label>';});
+    h+='<p class="why" hidden>'+x.w+'</p>';
+    d.innerHTML=h;box.appendChild(d);
+  });
+  var res=document.getElementById('quizResult'),done=document.getElementById('done');
+  document.getElementById('submitQuiz').addEventListener('click',function(){
+    var score=0,miss=0;
+    Q.forEach(function(x,i){if(!document.querySelector('input[name="q'+i+'"]:checked'))miss++;});
+    res.style.display='block';
+    if(miss){res.style.background='#fff3cd';res.style.color='#664d03';res.textContent='Please answer all 10 questions. You still have '+miss+' unanswered.';return;}
+    Q.forEach(function(x,i){
+      var qd=box.children[i],labs=qd.querySelectorAll('label');
+      var sel=+document.querySelector('input[name="q'+i+'"]:checked').value;
+      labs.forEach(function(l,j){l.classList.remove('right','wrong');if(j===x.a)l.classList.add('right');else if(j===sel)l.classList.add('wrong');});
+      qd.querySelector('.why').hidden=false;
+      if(sel===x.a)score++;
+    });
+    var pass=score>=7;
+    res.style.background=pass?'#f5ecd9':'#fbe0de';res.style.color='#0a1d3a';
+    res.innerHTML='<h3>Your Score: '+score+' / 10</h3><p>'+(score===10?'Excellent! You have mastered this module! \uD83C\uDFC6':pass?'Well done! You passed. Review any red answers to improve further. \uD83C\uDF1F':'Keep learning! Review the lesson and try again. You need 7 to pass. \uD83D\uDCDA')+'</p>';
+    document.getElementById('retryQuiz').style.display=pass?'none':'inline-block';
+    if(pass){done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'center'});}
+    else{res.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  document.getElementById('retryQuiz').addEventListener('click',function(){
+    box.querySelectorAll('input').forEach(function(i){i.checked=false;});
+    box.querySelectorAll('label').forEach(function(l){l.classList.remove('right','wrong');});
+    box.querySelectorAll('.why').forEach(function(w){w.hidden=true;});
+    res.style.display='none';this.style.display='none';
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
