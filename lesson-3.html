@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1d3a">
+<title>Module 3: Mastering AI Prompts | MITNOVA Academy</title>
+<meta name="description" content="Learn to write clear, specific prompts that help AI tools give more useful responses.">
+<link rel="stylesheet" href="style.css">
+<style>
+#progress{position:fixed;top:0;left:0;height:5px;width:0;background:#c9a24b;z-index:200}
+.lesson-hero{background:linear-gradient(135deg,#0a1d3a,#142e55);color:#fff;padding:60px 20px;text-align:center;border-bottom:4px solid #c9a24b}
+.lesson-hero h1{color:#fff;font-size:clamp(30px,5vw,48px);margin:20px 0}
+.lesson-hero p{max-width:700px;margin:auto;line-height:1.8;color:#d3dbea}
+.lesson-label{color:#c9a24b;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+.lesson-container{max-width:850px;margin:auto;padding:30px 20px}
+.lesson-section{margin-bottom:45px}
+.lesson-section h2{margin-bottom:18px}
+.lesson-section p,.lesson-section li{line-height:1.9;color:#445066}
+.lesson-section ul,.lesson-section ol{padding-left:1.3rem}
+.box{background:#f5ecd9;border-left:5px solid #c9a24b;padding:20px;border-radius:10px;margin:22px 0;line-height:1.8}
+.box p{margin:0 0 .6rem;color:#0a1d3a}.box p:last-child{margin:0}
+.warn{background:#fdecec;border-left-color:#b3261e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#fff;border:1px solid #e5e7eb;border-top:4px solid #c9a24b;padding:18px;border-radius:12px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p,.card li{font-size:15px;margin:0 0 .5rem}
+.bad{border-top-color:#b3261e}.good{border-top-color:#1b6b3a}
+.pr{font-family:Consolas,monospace;font-size:14px;background:#f3f5f9;border-radius:8px;padding:10px 12px;color:#0a1d3a;line-height:1.6;display:block;margin:6px 0}
+.panel{position:sticky;top:0;z-index:40;background:#0a1d3a;color:#e4c778;padding:10px 16px;border-radius:0 0 12px 12px;font-size:14px;font-weight:600;text-align:center;margin-bottom:25px}
+.fld{display:block;width:100%;margin:6px 0 12px;padding:10px;border:1px solid #c9ced8;border-radius:8px;font:inherit;font-size:16px}
+textarea.fld{min-height:90px}
+label.l{font-weight:700;color:#0a1d3a;font-size:15px}
+.sbtn,.quiz-button,.mk{background:#c9a24b;color:#0a1d3a;border:0;padding:12px 22px;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0}
+.mk{background:#fff;border:2px solid #0a1d3a}
+.mk.on{background:#0a1d3a;color:#e4c778}
+.sb{border:2px solid #0a1d3a;background:#fff;color:#0a1d3a;border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer;text-align:left;width:100%;margin:6px 0;line-height:1.5}
+.sb:hover{background:#f5ecd9}
+.ok{color:#1b6b3a;font-weight:700}.no{color:#b3261e;font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#0a1d3a}
+details{margin-top:10px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;color:#0a1d3a}
+.ab{background:#f8f9fb;border:1px solid #e2e6ec;padding:20px;border-radius:12px;margin-bottom:20px}
+.quiz-question{background:#fff;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:18px}
+.quiz-question h3{margin-bottom:10px;font-size:17px}
+.quiz-question label{display:block;padding:11px;margin:7px 0;background:#f8f9fb;border-radius:8px;cursor:pointer;line-height:1.55}
+.quiz-question label:hover{background:#f5ecd9}
+.quiz-question input{margin-right:10px}
+.quiz-question label.right{background:#dff3e6}.quiz-question label.wrong{background:#fbe0de}
+.why{font-size:15px;color:#0a1d3a;background:#f5ecd9;padding:10px 14px;border-radius:8px;margin:8px 0 0}
+.res{margin-top:22px;padding:18px;border-radius:12px;display:none;line-height:1.8}
+#done{display:none;margin:30px 0;padding:30px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#0a1d3a,#142e55);color:#fff;border:3px solid #c9a24b}
+#done h2{color:#e4c778}#done p{color:#d3dbea}
+.lesson-navigation{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:40px 0}
+.lesson-navigation a,.lesson-navigation span{text-decoration:none;text-align:center}
+.btn-back{border-color:#0a1d3a;color:#0a1d3a}.btn-back:hover{background:#0a1d3a;color:#e4c778}
+.soon{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.lesson-navigation{flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="progress" role="progressbar" aria-label="Reading progress"></div>
+
+<header class="site-header" id="top">
+  <div class="container nav-bar">
+    <a href="index.html" class="brand" aria-label="MITNOVA Academy home">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MITNOVA <small>Academy</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="ai-course.html">AI Course</a>
+      <a href="index.html#join" class="btn btn-gold btn-small">Join</a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson-hero">
+  <div class="container">
+    <span class="lesson-label">AI for Beginners · Module 3</span>
+    <h1>Mastering AI Prompts</h1>
+    <p>Learn to write clear, specific and useful instructions for AI tools, then practise on real business and everyday tasks. No experience needed.</p>
+  </div>
+</section>
+
+<main class="lesson-container">
+<div class="panel" id="status">Your progress: 0 of 7 lessons · 0 of 5 challenges · Quiz not passed</div>
+
+<section class="lesson-section">
+  <h2>🎯 Learning Objectives</h2>
+  <p>By the end of this module, you should be able to:</p>
+  <ol>
+    <li>Explain what a prompt is, and what prompt engineering means.</li>
+    <li>Understand how AI interprets instructions.</li>
+    <li>Write clear and specific prompts.</li>
+    <li>Give AI a role, context and background information.</li>
+    <li>Specify the output format you want.</li>
+    <li>Improve weak prompts.</li>
+    <li>Use different prompting techniques.</li>
+    <li>Apply prompting to real business and personal tasks.</li>
+    <li>Evaluate and improve AI-generated responses.</li>
+  </ol>
+  <div class="box"><p><strong>Please remember:</strong> a good prompt makes a useful answer <em>more likely</em>, but it never guarantees a correct answer. AI can still make mistakes, so always check important information. Tools change quickly, so check each tool's website for current features.</p></div>
+</section>
+
+<section class="lesson-section" id="l1">
+  <h2>Lesson 3.1: Introduction to Prompt Engineering</h2>
+  <p>A <strong>prompt</strong> is the instruction or question you give to an AI tool. <strong>Prompt engineering</strong> means learning to write prompts that are clear and specific, so the AI has what it needs to give a useful response.</p>
+  <p><strong>Why prompts matter:</strong> an AI tool can only work with what you tell it. If you leave out details, it has to guess, and the answer may not fit your situation.</p>
+  <div class="grid">
+    <div class="card bad"><h3>❌ Vague prompt</h3><span class="pr">Write about my business.</span><p>The AI does not know what the business is, who it is for, or what you need.</p></div>
+    <div class="card good"><h3>✅ Specific prompt</h3><span class="pr">Write a friendly 3-sentence introduction for my small bakery in Cape Town that sells fresh bread and custom cakes. The readers are busy families.</span><p>Now the AI knows the business, the length, the tone and the audience.</p></div>
+  </div>
+  <p style="margin-top:16px"><strong>Why beginners should learn prompting:</strong> it saves time, reduces frustration and helps you get more useful results from any AI assistant you use.</p>
+  <button class="mk" data-l="0">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l2">
+  <h2>Lesson 3.2: The Anatomy of a Good Prompt</h2>
+  <p>A strong prompt often has five parts:</p>
+  <div class="grid">
+    <div class="card"><h3>1. Role</h3><p>Who the AI should act as.</p><span class="pr">You are an experienced copywriter.</span></div>
+    <div class="card"><h3>2. Task</h3><p>What you want it to do.</p><span class="pr">Write a short advert for my bakery.</span></div>
+    <div class="card"><h3>3. Context</h3><p>Relevant background.</p><span class="pr">We sell fresh bread and custom cakes in Cape Town. Our customers are busy families.</span></div>
+    <div class="card"><h3>4. Instructions</h3><p>How to complete the task.</p><span class="pr">Use a warm tone. Include a call to action to order on WhatsApp.</span></div>
+    <div class="card"><h3>5. Output format</h3><p>How to present the answer.</p><span class="pr">Give a headline and two short sentences. Under 60 words.</span></div>
+  </div>
+  <div class="box"><p><strong>All five together:</strong></p><span class="pr">You are an experienced copywriter. Write a short advert for my bakery. We sell fresh bread and custom cakes in Cape Town to busy families. Use a warm tone and include a call to action to order on WhatsApp. Give a headline and two short sentences, under 60 words.</span><p>Not every prompt needs all five parts. Simple tasks may need only a task and a format. Add more parts as the task gets more important.</p></div>
+  <div class="ab">
+    <h3>Try it: build a prompt</h3>
+    <p>Fill in the parts, then tap the button to see them combined.</p>
+    <label class="l" for="b1">Role</label><input class="fld" id="b1" placeholder="e.g. You are a friendly customer-service assistant.">
+    <label class="l" for="b2">Task</label><input class="fld" id="b2" placeholder="e.g. Write a reply to a customer whose order is late.">
+    <label class="l" for="b3">Context</label><input class="fld" id="b3" placeholder="e.g. The order was due Monday and will arrive Wednesday.">
+    <label class="l" for="b4">Instructions</label><input class="fld" id="b4" placeholder="e.g. Apologise politely and give the new date.">
+    <label class="l" for="b5">Output format</label><input class="fld" id="b5" placeholder="e.g. A short WhatsApp message under 60 words.">
+    <button type="button" class="sbtn" id="buildBtn">Build my prompt</button>
+    <span class="pr" id="built" style="display:none"></span>
+  </div>
+  <button class="mk" data-l="1">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l3">
+  <h2>Lesson 3.3: Writing Effective Prompts</h2>
+  <ul>
+    <li><strong>Give clear instructions:</strong> say exactly what you want done.</li>
+    <li><strong>Avoid vague words</strong> such as "good", "nice" or "something".</li>
+    <li><strong>Include relevant details:</strong> names, places, numbers, limits.</li>
+    <li><strong>Name the audience:</strong> customers, students, your manager.</li>
+    <li><strong>Set tone and style:</strong> friendly, formal, simple, persuasive.</li>
+    <li><strong>Request a format:</strong> list, table, email, steps, word limit.</li>
+    <li><strong>Give an example</strong> of the result you expect.</li>
+  </ul>
+  <h3>Weak prompts and improved versions</h3>
+  <div class="grid">
+    <div class="card bad"><p><strong>Weak</strong></p><span class="pr">Make an advert.</span></div>
+    <div class="card good"><p><strong>Improved</strong></p><span class="pr">Write a 50-word Facebook advert for a mobile car-wash service. Audience: office workers. Tone: friendly. End with a call to order by phone.</span></div>
+    <div class="card bad"><p><strong>Weak</strong></p><span class="pr">Explain photosynthesis.</span></div>
+    <div class="card good"><p><strong>Improved</strong></p><span class="pr">Explain photosynthesis to a 14-year-old in 5 short bullet points, using one everyday example.</span></div>
+    <div class="card bad"><p><strong>Weak</strong></p><span class="pr">Help me with an email.</span></div>
+    <div class="card good"><p><strong>Improved</strong></p><span class="pr">Write a polite email to my supplier asking for a delivery update on order 123. Keep it under 80 words and ask for a reply by Friday.</span></div>
+  </div>
+  <div class="ab" style="margin-top:20px">
+    <h3>Try it: which prompt is better?</h3>
+    <div id="pick"></div>
+  </div>
+  <button class="mk" data-l="2">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l4">
+  <h2>Lesson 3.4: Prompting Techniques</h2>
+  <div class="grid">
+    <div class="card"><h3>Role prompting</h3><p>Ask the AI to act as someone suitable for the task.</p><span class="pr">Act as a patient maths tutor.</span></div>
+    <div class="card"><h3>Contextual prompting</h3><p>Add background so the answer fits your situation.</p><span class="pr">I run a small salon with 3 staff and mostly local clients...</span></div>
+    <div class="card"><h3>Zero-shot prompting</h3><p>Ask directly, with no examples.</p><span class="pr">Write a product description for a handmade candle.</span></div>
+    <div class="card"><h3>Few-shot prompting</h3><p>Show one or more examples of the style you want, then ask for a new one.</p><span class="pr">Example: "Soft Vanilla: warm, calm, cosy." Now write one for "Fresh Lemon".</span></div>
+    <div class="card"><h3>Step-by-step instructions</h3><p>Break the job into steps.</p><span class="pr">First list 5 ideas. Then pick the best one. Then write a caption for it.</span></div>
+    <div class="card"><h3>Iterative prompting</h3><p>Review the answer, then ask for changes.</p><span class="pr">Make it shorter and more casual.</span></div>
+    <div class="card"><h3>Follow-up questions</h3><p>Ask more about parts you do not understand.</p><span class="pr">Explain the second point in simpler words.</span></div>
+  </div>
+  <div class="box warn"><p><strong>Important:</strong> these techniques can help, but they are not guaranteed ways to make AI correct. Always review the answer and check important facts yourself.</p></div>
+  <button class="mk" data-l="3">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l5">
+  <h2>Lesson 3.5: Prompts for Business and Everyday Life</h2>
+  <p>Example prompts you can adapt. Replace the details in [brackets] with your own, and always check the results.</p>
+  <div class="grid">
+    <div class="card"><h3>💼 Business</h3><ul>
+      <li>Create a one-page business plan outline for [business idea] in [town].</li>
+      <li>Write a short advert for [product] aimed at [audience].</li>
+      <li>Suggest 5 low-cost marketing ideas for [business].</li>
+      <li>Write a polite reply to a customer who says [problem].</li>
+      <li>Give me 10 business ideas that suit [skill or budget].</li>
+      <li>Write a 40-word product description for [product].</li></ul></div>
+    <div class="card"><h3>🎓 Education</h3><ul>
+      <li>Explain [topic] to a beginner using a simple example.</li>
+      <li>Turn these notes into short study notes with headings.</li>
+      <li>Create 10 revision questions on [topic].</li>
+      <li>Make a 4-week learning plan for [subject], 30 minutes a day.</li></ul></div>
+    <div class="card"><h3>⏱️ Productivity</h3><ul>
+      <li>Write a professional email asking [person] for [request].</li>
+      <li>Summarise this text in 5 bullet points.</li>
+      <li>Create a weekly schedule from these tasks and times.</li>
+      <li>Sort this list into urgent, important and later.</li></ul></div>
+    <div class="card"><h3>🎬 Content creation</h3><ul>
+      <li>Write 3 social media captions for [post idea].</li>
+      <li>Create a 7-day content calendar for [business].</li>
+      <li>Write a 30-second video script about [topic].</li>
+      <li>Brainstorm 10 creative ideas for [campaign].</li></ul></div>
+  </div>
+  <div class="box"><p><strong>Remember:</strong> do not paste passwords, ID numbers, bank details or private customer information into AI tools. Use placeholders like [customer name] instead.</p></div>
+  <button class="mk" data-l="4">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l6">
+  <h2>Lesson 3.6: Common Prompting Mistakes</h2>
+  <div class="grid">
+    <div class="card bad"><h3>Unclear instructions</h3><p><strong>Fix:</strong> say exactly what you want, in plain words.</p></div>
+    <div class="card bad"><h3>Not enough context</h3><p><strong>Fix:</strong> add who, what, where and why.</p></div>
+    <div class="card bad"><h3>Too many unrelated questions</h3><p><strong>Fix:</strong> ask one task at a time, or number the steps.</p></div>
+    <div class="card bad"><h3>Forgetting the format</h3><p><strong>Fix:</strong> state list, table, email, length or tone.</p></div>
+    <div class="card bad"><h3>Accepting the first answer</h3><p><strong>Fix:</strong> read it, then ask for improvements.</p></div>
+    <div class="card bad"><h3>Sharing private information</h3><p><strong>Fix:</strong> remove names, numbers and confidential details first.</p></div>
+    <div class="card bad"><h3>Assuming AI is always accurate</h3><p><strong>Fix:</strong> check facts, names, dates and numbers on a trusted source.</p></div>
+  </div>
+  <button class="mk" data-l="5">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="l7">
+  <h2>Lesson 3.7: Prompt Engineering Workshop</h2>
+  <p>Complete the five challenges using any free AI assistant. For each one, read the example, then write <strong>your own</strong> prompt for a business you know, and tick the parts it includes.</p>
+  <div id="chal"></div>
+  <button class="mk" data-l="6">Mark lesson complete</button>
+</section>
+
+<section class="lesson-section" id="quiz">
+  <h2>🧠 Final Assessment</h2>
+  <h3>Part A: 15 multiple-choice questions</h3>
+  <p>Answer all questions. You need 11 or more to pass.</p>
+  <div id="quizBox"></div>
+  <button type="button" class="quiz-button" id="submitQuiz">Submit Quiz</button>
+  <button type="button" class="mk" id="retryQuiz" style="display:none">Try again</button>
+  <div id="quizRes" class="res" role="status"></div>
+  <h3 style="margin-top:35px">Part B: 5 practical prompting exercises</h3>
+  <p>Write your answer first, then compare it with the model answer. Your wording will differ. Check that yours covers the same key parts.</p>
+  <div id="prac"></div>
+</section>
+
+<section id="done">
+  <h2>🏆 Module 3 Complete!</h2>
+  <p>Well done! You can now write clear, specific prompts, use different techniques and improve AI responses. Keep practising on real tasks, and always review what AI gives you.</p>
+  <a href="ai-course.html#curriculum" class="btn btn-gold">Back to the course</a>
+</section>
+
+<div class="lesson-navigation">
+  <a href="lesson-2.html" class="btn btn-back">← Previous: Module 2</a>
+  <a href="ai-course.html#curriculum" class="btn btn-back">Course Outline</a>
+  <span class="btn btn-gold soon" aria-disabled="true">Next Module: Coming Soon</span>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><p class="footer-brand">MITNOVA Academy</p><p>Learn. Build. Innovate.</p></div>
+    <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="ai-course.html">AI Course</a></nav>
+  </div>
+  <p class="copyright">&copy; <span id="year">2026</span> MITNOVA AI. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function(){
+  var S={l:[0,0,0,0,0,0,0],c:[0,0,0,0,0],q:0};
+  try{var sv=JSON.parse(localStorage.getItem('mitnovaM3'));if(sv&&sv.l&&sv.c)S=sv;}catch(e){}
+  function save(){try{localStorage.setItem('mitnovaM3',JSON.stringify(S));}catch(e){}}
+  function sum(a){return a.reduce(function(x,y){return x+y;},0);}
+  function status(){
+    document.getElementById('status').textContent='Your progress: '+sum(S.l)+' of 7 lessons · '+sum(S.c)+' of 5 challenges · '+(S.q?'Quiz passed ✓':'Quiz not passed');
+    document.querySelectorAll('.mk[data-l]').forEach(function(b){var on=S.l[+b.getAttribute('data-l')];b.classList.toggle('on',!!on);b.textContent=on?'✓ Lesson completed':'Mark lesson complete';});
+    document.querySelectorAll('.mk[data-c]').forEach(function(b){var on=S.c[+b.getAttribute('data-c')];b.classList.toggle('on',!!on);b.textContent=on?'✓ Challenge completed':'Mark challenge complete';});
+    document.getElementById('done').style.display=(sum(S.l)===7&&S.q)?'block':'none';
+    save();
+  }
+  document.querySelectorAll('.mk[data-l]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-l');S.l[i]=S.l[i]?0:1;status();});});
+
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement,t=h.scrollHeight-h.clientHeight;bar.style.width=(t>0?(h.scrollTop||document.body.scrollTop)/t*100:0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  // Prompt builder
+  document.getElementById('buildBtn').addEventListener('click',function(){
+    var o=document.getElementById('built'),p=[];
+    for(var i=1;i<=5;i++){var v=document.getElementById('b'+i).value.trim();if(v)p.push(v);}
+    o.style.display='block';
+    o.textContent=p.length?p.join(' '):'Please fill in at least one part first.';
+  });
+
+  // Which prompt is better
+  var P=[
+    ['Write a post.','Write a 3-line Instagram post announcing our new weekend bread special. Tone: cheerful. Include a call to order by DM.',1],
+    ['Give me tips for studying. Answer as a list of 5 short tips for a Grade 10 student with 30 minutes a day.','Study tips.',0],
+    ['Reply to this customer. Be nice.','Write a polite 50-word reply to a customer whose parcel is late. Apologise, give the new date (Friday) and thank them.',1],
+    ['Make a plan.','Create a simple 4-week plan to learn basic Excel, 20 minutes a day, as a table with week, goal and practice task.',1]
+  ];
+  var pk=document.getElementById('pick');
+  P.forEach(function(x,i){
+    var d=document.createElement('div');d.style.marginBottom='14px';
+    d.innerHTML='<p><strong>Question '+(i+1)+'</strong></p>';
+    [0,1].forEach(function(j){
+      var b=document.createElement('button');b.type='button';b.className='sb';b.textContent=x[j];
+      b.addEventListener('click',function(){
+        var f=d.querySelector('.fb');
+        f.className='fb '+(j===x[2]?'ok':'no');
+        f.textContent=j===x[2]?'Correct. It is clearer and gives the AI more to work with.':'Not quite. Look for the prompt with more detail, audience, tone or format.';
+      });
+      d.appendChild(b);
+    });
+    var f=document.createElement('p');f.className='fb';d.appendChild(f);pk.appendChild(d);
+  });
+
+  // Workshop challenges
+  var C=[
+    {t:'Challenge 1: A professional advertisement',task:'Create a professional advertisement for a small business.',p:'You are an experienced copywriter. Write a short Facebook advert for a small bakery in Cape Town that sells fresh bread and custom cakes. The audience is busy families. Use a warm, friendly tone. Include a catchy headline, two short sentences and a call to order on WhatsApp. Keep it under 60 words.',w:'It names a role, task, context, audience, tone, structure and a word limit, so the AI has little to guess.',r:'Fresh from our oven to your table! 🍞\nFresh bread and custom cakes, baked daily for busy families. Order on WhatsApp today.'},
+    {t:'Challenge 2: A 7-day content calendar',task:'Generate a seven-day social media content calendar.',p:'You are a social media planner. Create a 7-day content calendar for a small hair salon in Durban that wants more bookings. Audience: women aged 20 to 40. Give the answer as a table with the columns Day, Post idea and Caption starter. Mix tips, before-and-after photos and offers.',w:'The table format and column names tell the AI how to present the answer, and the mix of post types gives direction.',r:'Day 1 | Hair-care tip | "3 mistakes that dry out your hair..."\nDay 2 | Before-and-after photo | "Look at this transformation..."\n(Continues for 7 days.)'},
+    {t:'Challenge 3: A customer-service response',task:'Write a professional customer-service response.',p:'You are a polite customer-service assistant. Write a WhatsApp reply to a customer, [Name], whose order arrived two days late. Apologise sincerely, say the delivery will be free next time, and thank them. Do not promise anything else. Keep it under 70 words and friendly but professional.',w:'It sets the tone, limits what the AI may promise and keeps a placeholder instead of private details.',r:'Hi [Name], we are sorry your order arrived late. Thank you for your patience. Your next delivery will be free. We appreciate you!'},
+    {t:'Challenge 4: A simple business development plan',task:'Create a simple business development plan.',p:'You are a small-business advisor. Create a simple 90-day plan for a new mobile car-wash business in Pretoria with a low budget. Use these headings: Goal, Target customers, 3 actions per month, and Risks to watch. Use short bullet points and plain language.',w:'The headings force a clear structure. Remember the plan is only a draft and costs and facts must be checked.',r:'Goal: get 20 regular customers.\nTarget customers: office workers and taxi owners.\nMonth 1: ...'},
+    {t:'Challenge 5: A 30-second video script',task:'Develop a 30-second promotional video script.',p:'You are a video scriptwriter. Write a 30-second promotional video script for a handmade candle business. Tone: calm and cosy. Give it as a table with the columns Time, Visual and Voice-over. Use about 70 words of voice-over in total.',w:'The time limit, word count and table format keep the script the right length and easy to film.',r:'0-5s | Close-up of a candle being lit | "Some evenings need a little glow."\n(Continues to 30 seconds.)'}
+  ];
+  var ch=document.getElementById('chal');
+  C.forEach(function(x,i){
+    var d=document.createElement('div');d.className='ab';
+    d.innerHTML='<h3>'+x.t+'</h3><p><strong>Your task:</strong> '+x.task+'</p><details><summary>Example prompt</summary><span class="pr">'+x.p+'</span><p><strong>Why it works:</strong> '+x.w+'</p></details><details><summary>Example response (illustrative only; your AI will give different wording)</summary><span class="pr" style="white-space:pre-line">'+x.r+'</span></details><p style="margin-top:12px"><strong>Now write your own prompt:</strong></p><textarea class="fld" placeholder="Type your prompt here, then try it in an AI tool."></textarea><div class="chk"><input type="checkbox" id="c'+i+'a"><label for="c'+i+'a">Role</label></div><div class="chk"><input type="checkbox" id="c'+i+'b"><label for="c'+i+'b">Task</label></div><div class="chk"><input type="checkbox" id="c'+i+'c"><label for="c'+i+'c">Context</label></div><div class="chk"><input type="checkbox" id="c'+i+'d"><label for="c'+i+'d">Instructions (tone, limits)</label></div><div class="chk"><input type="checkbox" id="c'+i+'e"><label for="c'+i+'e">Output format</label></div><button type="button" class="mk" data-c="'+i+'">Mark challenge complete</button>';
+    ch.appendChild(d);
+  });
+  document.querySelectorAll('.mk[data-c]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-c');S.c[i]=S.c[i]?0:1;status();});});
+
+  // Final quiz
+  var Q=[
+    {q:'What is a prompt?',o:['The instruction or question you give to an AI tool','A password for an AI tool','A type of computer program'],a:0,w:'A prompt is the instruction you give an AI tool.'},
+    {q:'What does prompt engineering mean?',o:['Building computers','Writing clear, specific instructions so the AI can give more useful responses','Fixing AI software'],a:1,w:'It is the skill of writing clear, specific prompts.'},
+    {q:'Why do vague prompts often give weaker answers?',o:['The AI has to guess what you want','The AI refuses vague prompts','Vague prompts are always too short to read'],a:0,w:'Missing details force the AI to guess.'},
+    {q:'Which part of a prompt tells the AI who to act as?',o:['Output format','Role','Context'],a:1,w:'The role tells the AI what kind of expert or helper to be.'},
+    {q:'Why add context to a prompt?',o:['To make the prompt longer','To give relevant background so the answer fits your situation','To confuse the AI'],a:1,w:'Context helps the AI fit the answer to your situation.'},
+    {q:'Which is an output format instruction?',o:['Present the answer as a table with three columns','You are an expert','I run a small shop'],a:0,w:'It says how the answer should be presented.'},
+    {q:'What is zero-shot prompting?',o:['Asking directly without giving examples','Asking with no words','Giving three examples'],a:0,w:'Zero-shot means no examples are included.'},
+    {q:'What is few-shot prompting?',o:['Asking very few questions','Giving one or more examples of the style you want','Using a short prompt'],a:1,w:'Few-shot prompts include examples to guide the response.'},
+    {q:'What is iterative prompting?',o:['Reviewing the answer and asking for changes','Repeating the same prompt exactly','Asking for a shorter prompt'],a:0,w:'You improve the result step by step.'},
+    {q:'Which is a prompting mistake?',o:['Reviewing the answer before using it','Accepting the first answer without reviewing it','Naming the audience'],a:1,w:'Always review AI output before you rely on it.'},
+    {q:'Which prompt keeps private information safe?',o:['Write a reply to John Dube, ID 8001015009087, about his unpaid bill','Write a reply to [customer name] about an unpaid bill','Here is my bank PIN, please help me budget'],a:1,w:'Use placeholders instead of private details.'},
+    {q:'A prompt "Write about marketing" gives a very general answer. What is the best improvement?',o:['Make it shorter','Add the audience, business context and the format you want','Repeat it three times'],a:1,w:'More detail gives the AI more to work with.'},
+    {q:'Does a well-written prompt guarantee a correct answer?',o:['Yes, always','No. You must still check important information','Only if it is long'],a:1,w:'Good prompts help, but AI can still be wrong.'},
+    {q:'An AI reply for WhatsApp customers is too long and formal. What is the best follow-up?',o:['Delete the chat','Rewrite it in a friendly tone, under 50 words','Ask the AI to be formal'],a:1,w:'A clear follow-up changes the tone and length.'},
+    {q:'What is a good use of follow-up questions?',o:['To refine, clarify or expand an earlier answer','To end the chat','To make the AI forget the topic'],a:0,w:'Follow-ups help you refine and understand the answer.'}
+  ];
+  var box=document.getElementById('quizBox'),res=document.getElementById('quizRes');
+  Q.forEach(function(x,i){
+    var d=document.createElement('div');d.className='quiz-question';
+    var h='<h3>'+(i+1)+'. '+x.q+'</h3>';
+    x.o.forEach(function(t,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+t+'</label>';});
+    h+='<p class="why" hidden>'+x.w+'</p>';d.innerHTML=h;box.appendChild(d);
+  });
+  document.getElementById('submitQuiz').addEventListener('click',function(){
+    var miss=0,score=0;
+    Q.forEach(function(x,i){if(!document.querySelector('input[name="q'+i+'"]:checked'))miss++;});
+    res.style.display='block';
+    if(miss){res.style.background='#fff3cd';res.style.color='#664d03';res.textContent='Please answer all 15 questions. You still have '+miss+' unanswered.';return;}
+    Q.forEach(function(x,i){
+      var qd=box.children[i],sel=+document.querySelector('input[name="q'+i+'"]:checked').value;
+      qd.querySelectorAll('label').forEach(function(l,j){l.classList.remove('right','wrong');if(j===x.a)l.classList.add('right');else if(j===sel)l.classList.add('wrong');});
+      qd.querySelector('.why').hidden=false;if(sel===x.a)score++;
+    });
+    var pass=score>=11;S.q=pass?1:S.q;
+    res.style.background=pass?'#f5ecd9':'#fbe0de';res.style.color='#0a1d3a';
+    res.innerHTML='<h3>Your Score: '+score+' / 15</h3><p>'+(pass?'Well done! You passed. Review any red answers, then try the practical exercises below.':'Keep learning! Review the lessons and try again. You need 11 to pass.')+'</p>';
+    document.getElementById('retryQuiz').style.display=pass?'none':'inline-block';
+    status();res.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('retryQuiz').addEventListener('click',function(){
+    box.querySelectorAll('input').forEach(function(i){i.checked=false;});
+    box.querySelectorAll('label').forEach(function(l){l.classList.remove('right','wrong');});
+    box.querySelectorAll('.why').forEach(function(w){w.hidden=true;});
+    res.style.display='none';this.style.display='none';document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Practical exercises
+  var E=[
+    {t:'Exercise 1: Improve this weak prompt: "Write an advert."',a:'You are a copywriter. Write a 50-word Instagram advert for [business] that sells [product] to [audience]. Use a [tone] tone and end with a call to action to [order/call/visit].',k:'Role, task, context, audience, tone, length and call to action.'},
+    {t:'Exercise 2: Write a prompt for a polite reply to a customer whose order arrived damaged.',a:'You are a polite customer-service assistant. Write a WhatsApp reply to [customer name] whose order arrived damaged. Apologise, ask for a photo of the damage, and say we will check how to fix it. Do not promise a refund. Keep it under 70 words.',k:'Role, context, what to include, what NOT to promise, tone and length.'},
+    {t:'Exercise 3: Write a few-shot prompt for product descriptions.',a:'Here are two examples of our style. "Soft Vanilla: warm, calm, cosy." "Ocean Breeze: fresh, light, clean." Now write one in the same style for "Fresh Lemon".',k:'At least two examples, then a clear new task.'},
+    {t:'Exercise 4: Rewrite this unsafely: "Summarise this email from Sipho Dlamini (phone 082 123 4567) about his debt."',a:'Summarise this email from [customer name] about an overdue payment in 3 bullet points. (Remove names, phone numbers and other private details before pasting any text.)',k:'Placeholders instead of private details, and a clear format.'},
+    {t:'Exercise 5: An AI answer is too long. Write a follow-up prompt.',a:'Please shorten this to 5 bullet points, use simpler words and keep the key facts.',k:'A clear change request: length, format and language level.'}
+  ];
+  var pr=document.getElementById('prac');
+  E.forEach(function(x){
+    var d=document.createElement('div');d.className='ab';
+    d.innerHTML='<h3>'+x.t+'</h3><textarea class="fld" placeholder="Write your answer here."></textarea><details><summary>Show model answer</summary><span class="pr">'+x.a+'</span><p><strong>Look for:</strong> '+x.k+'</p></details>';
+    pr.appendChild(d);
+  });
+  status();
+})();
+</script>
+</body>
+</html>
